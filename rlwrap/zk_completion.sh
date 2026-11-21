@@ -2,12 +2,13 @@
 # shellcheck disable=SC2034
 #
 # Tab completion in the programs that run below rlwrap: the part of the SQL-Zauberkasten that sets up the
-# rlwrap filter. sq.sh: @script in sqlplus (zk_filter.py), dgmgrl.sh: the commands of dgmgrl (zk_dg_filter.py).
+# rlwrap filter. sq.sh: @script in sqlplus (zk_filter.py), dgmgrl.sh: the commands of dgmgrl (zk_dg_filter.py),
+# rman.sh: the commands of rman (zk_rman_filter.py).
 # This file is sourced by zk_lib.sh, not executed.
 #
 # The filter is only used when everything it needs is there. Otherwise rlwrap starts as before,
 # without an error message:
-#   - sq.sh or dgmgrl.sh asked for it (ZK_COMPLETE_SQL=1, ZK_COMPLETE_DG=1), rman.sh does not
+#   - sq.sh, dgmgrl.sh or rman.sh asked for it (ZK_COMPLETE_SQL=1, ZK_COMPLETE_DG=1, ZK_COMPLETE_RMAN=1)
 #   - ZK_NOCOMPLETE is not 1
 #   - python3 is installed
 #   - the rlwrap that is used has its python filter library (rlwrapfilter.py)
@@ -15,6 +16,7 @@
 # Environment variables:
 #   ZK_COMPLETE_SQL  set to 1 by sq.sh
 #   ZK_COMPLETE_DG   set to 1 by dgmgrl.sh
+#   ZK_COMPLETE_RMAN set to 1 by rman.sh
 #   ZK_NOCOMPLETE    set to 1 to switch the completion off
 #   INPUTRC          if you set it yourself, it is kept and the hotkey of zk_inputrc is not used
 
@@ -61,6 +63,8 @@ zk_completion_setup() {
     filter=zk_filter.py
   elif [ "${ZK_COMPLETE_DG:-0}" = 1 ]; then
     filter=zk_dg_filter.py
+  elif [ "${ZK_COMPLETE_RMAN:-0}" = 1 ]; then
+    filter=zk_rman_filter.py
   else
     return 0
   fi

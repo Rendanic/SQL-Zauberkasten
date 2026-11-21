@@ -124,7 +124,10 @@ check "sq.sh switches it on" "$(setup_with "${P}" ZK_COMPLETE_SQL=1)" \
 check "dgmgrl.sh switches its own filter on" "$(setup_with "${P}" ZK_COMPLETE_DG=1)" \
   "-c -z zk_dg_filter.py -e |T/rlwrap/zk_inputrc|T/rlwrap|T/inst/share/rlwrap/filters"
 check "ZK_NOCOMPLETE=1 switches dgmgrl.sh off as well" "$(setup_with "${P}" ZK_COMPLETE_DG=1 ZK_NOCOMPLETE=1)" "|||"
-check "rman.sh does not (neither ZK_COMPLETE_SQL nor ZK_COMPLETE_DG is set)" "$(setup_with "${P}")" "|||"
+check "rman.sh switches its own filter on" "$(setup_with "${P}" ZK_COMPLETE_RMAN=1)" \
+  "-c -z zk_rman_filter.py -e |T/rlwrap/zk_inputrc|T/rlwrap|T/inst/share/rlwrap/filters"
+check "ZK_NOCOMPLETE=1 switches rman.sh off as well" "$(setup_with "${P}" ZK_COMPLETE_RMAN=1 ZK_NOCOMPLETE=1)" "|||"
+check "no filter when no program asked for one" "$(setup_with "${P}")" "|||"
 check "ZK_NOCOMPLETE=1 switches it off" "$(setup_with "${P}" ZK_COMPLETE_SQL=1 ZK_NOCOMPLETE=1)" "|||"
 check "without python3 it stays off, silently" "$(setup_with "${T}/nopy" ZK_COMPLETE_SQL=1)" "|||"
 check "an INPUTRC of your own is kept" \

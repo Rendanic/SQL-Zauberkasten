@@ -24,7 +24,9 @@ The SQL-Zauberkasten is a collection of scripts for Oracle databases: more than 
 | `amon/` | amon, a console monitor for Oracle databases, for 10.2, 11.2 and 19c (Oracle Linux 7/8/9 and Ubuntu 22.04). `amon/amon.sh` starts the 19c binary that matches the operating system and passes all parameters on. `amon/docker` contains a Dockerfile (OL9 based) to run it as a container. |
 | `snapper/` | Scripts to download Tanel Poder's Session Snapper. |
 | `getMOSPatch/` | Git submodule [MarisElsins/getMOSPatch](https://github.com/MarisElsins/getMOSPatch), downloads patches from My Oracle Support. |
-| `rlwrap/` | Everything about rlwrap: the filters for the tab completion of `@script` in `sq.sh` and of the commands, databases and properties in `dgmgrl.sh` (see `rlwrap/README.md`) and the choice of the rlwrap binary. The installed rlwrap is used (`dnf install rlwrap`); the old prebuilt 0.32 binaries (they crashed on current systems) are gone, they are still in the Git history. |
+| `env.sh` | Sourced from your `.bashrc` (`source /path/to/SQL-Zauberkasten/env.sh`): loads the bash completions below in one go. `srvctl`, `crsctl` and `asmcmd` only on a host with Grid Infrastructure or Oracle Restart (when `/etc/oracle/olr.loc` exists). |
+| `srvctl-completion/`, `crsctl-completion/`, `asmcmd-completion/` | Bash completion for `srvctl`, `crsctl` and `asmcmd`: commands, options and the names of the resources, databases, services, disk groups and ASM paths. Each directory has a README. |
+| `rlwrap/` | Everything about rlwrap: the filters for the tab completion of `@script` in `sq.sh`, of the commands, databases and properties in `dgmgrl.sh` and of the commands and names in `rman.sh` (see `rlwrap/README.md`) and the choice of the rlwrap binary. The installed rlwrap is used (`dnf install rlwrap`); the old prebuilt 0.32 binaries (they crashed on current systems) are gone, they are still in the Git history. |
 
 Topics in `sql/` include:
 
@@ -53,7 +55,7 @@ The `.sh` scripts in `sql/` make everyday use easier:
 |---|---|
 | `sq.sh` | Starts `rlwrap sqlplus / as sysdba` (or `/ as sysasm` when the SID starts with `+`). It uses the `rlwrap` from your `PATH` (or the one in `ZK_RLWRAP`) and falls back to plain sqlplus with a hint when there is none. Set `ZK_NORLWRAP=1` to skip rlwrap. With rlwrap, Tab behind `@`, `@@` and `start` completes the scripts in the directory tree of `SQLPATH` (see `rlwrap/README.md`, `ZK_NOCOMPLETE=1` switches it off). Without a database environment it uses SQLcl instead (see the nix-shell chapter). Any parameters are passed on to sqlplus. |
 | `sqzk.sh` | Wrapper for `sq.sh` that sets `SQLPATH` to the `sql` directory of the Zauberkasten, so all scripts can be called without a path. |
-| `rman.sh` | Same idea as `sq.sh`, for RMAN. |
+| `rman.sh` | Same idea as `sq.sh`, for RMAN. Tab completes the RMAN commands (asked from the RMAN parser) and the tablespaces, files, pluggable databases and tags of the connected database. |
 | `dgmgrl.sh` | Same idea, for the Data Guard broker: starts `dgmgrl /` (or `dgmgrl` with your parameters) below rlwrap. Tab completes the dgmgrl commands, the databases, instances and properties of the configuration and TNS aliases (see `rlwrap/README.md`, `ZK_NOCOMPLETE=1` switches it off). |
 | `rlwrap.sh` | Starts the rlwrap that the scripts would use. |
 | `zk_lib.sh` | Common functions of the scripts above (sourced, not started directly). |
