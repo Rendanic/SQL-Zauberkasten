@@ -1,0 +1,82 @@
+
+Recovery Manager: Release 23.26.4.0.0 - Production on Sat Nov 21 15:32:56 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: DB1 (DBID=1843245738)
+
+RMAN> report schema;
+using target database control file instead of recovery catalog
+Report of database schema for database with db_unique_name DB1_SITE1
+
+List of Permanent Datafiles
+===========================
+File Size(MB) Tablespace           RB segs Datafile Name
+---- -------- -------------------- ------- ------------------------
+1    1200     SYSTEM               YES     /u01/app/oracle/oradata/DB1_SITE1/datafile/o1_mf_system_ohm2mrcj_.dbf
+2    400      PDB$SEED:SYSTEM      NO      /u01/app/oracle/oradata/DB1_SITE1/5E13D1E9ACAB9F63E063E89B5E64E9AE/datafile/o1_mf_system_ohm2o78o_.dbf
+3    800      SYSAUX               NO      /u01/app/oracle/oradata/DB1_SITE1/datafile/o1_mf_sysaux_ohm2or5v_.dbf
+4    400      PDB$SEED:SYSAUX      NO      /u01/app/oracle/oradata/DB1_SITE1/5E13D1E9ACAB9F63E063E89B5E64E9AE/datafile/o1_mf_sysaux_ohm2pm3z_.dbf
+7    7        USERS                NO      /u01/app/oracle/oradata/DB1_SITE1/datafile/o1_mf_users_ohm2q26s_.dbf
+9    100      PDB$SEED:UNDOTBS1    NO      /u01/app/oracle/oradata/DB1_SITE1/5E13D1E9ACAB9F63E063E89B5E64E9AE/datafile/o1_mf_undotbs1_ohm2q39m_.dbf
+11   65       UNDOTBS1             YES     /u01/app/oracle/oradata/DB1_SITE1/datafile/o1_mf_undotbs1_ohm2mk8m_.dbf
+12   410      ORCLPDB:SYSTEM       YES     /u01/app/oracle/oradata/DB1_SITE1/604F76E3850B6152E063020014ACA353/datafile/o1_mf_system_ohm3rbyb_.dbf
+13   490      ORCLPDB:SYSAUX       NO      /u01/app/oracle/oradata/DB1_SITE1/604F76E3850B6152E063020014ACA353/datafile/o1_mf_sysaux_ohm3rbyn_.dbf
+14   100      ORCLPDB:UNDOTBS1     YES     /u01/app/oracle/oradata/DB1_SITE1/604F76E3850B6152E063020014ACA353/datafile/o1_mf_undotbs1_ohm3rbyn_.dbf
+
+List of Temporary Files
+=======================
+File Size(MB) Tablespace           Maxsize(MB) Tempfile Name
+---- -------- -------------------- ----------- --------------------
+1    148      TEMP                 32767       /u01/app/oracle/oradata/DB1_SITE1/datafile/o1_mf_temp_ohm2qsvf_.tmp
+2    148      PDB$SEED:TEMP        32767       /u01/app/oracle/oradata/DB1_SITE1/5E13D1E9ACAB9F63E063E89B5E64E9AE/datafile/o1_mf_temp_ohm2qv0h_.tmp
+3    212      ORCLPDB:TEMP         32767       /u01/app/oracle/oradata/DB1_SITE1/604F76E3850B6152E063020014ACA353/datafile/o1_mf_temp_ohm3rbyo_.dbf
+
+
+RMAN> list backup summary;
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+1       B  F  A DISK        15-NOV-26       1       1       NO         TAG20261115T111610
+
+
+RMAN> list backup of database summary;
+specification does not match any backup in the repository
+
+
+RMAN> show all;
+RMAN configuration parameters for database with db_unique_name DB1_SITE1 are:
+CONFIGURE RETENTION POLICY TO REDUNDANCY 1; # default
+CONFIGURE BACKUP OPTIMIZATION OFF; # default
+CONFIGURE DEFAULT DEVICE TYPE TO DISK; # default
+CONFIGURE CONTROLFILE AUTOBACKUP ON; # default
+CONFIGURE CONTROLFILE AUTOBACKUP FORMAT FOR DEVICE TYPE DISK TO '%F'; # default
+CONFIGURE DEVICE TYPE DISK PARALLELISM 1 BACKUP TYPE TO BACKUPSET; # default
+CONFIGURE DATAFILE BACKUP COPIES FOR DEVICE TYPE DISK TO 1; # default
+CONFIGURE ARCHIVELOG BACKUP COPIES FOR DEVICE TYPE DISK TO 1; # default
+CONFIGURE MAXSETSIZE TO UNLIMITED; # default
+CONFIGURE ENCRYPTION FOR DATABASE OFF; # default
+CONFIGURE ENCRYPTION ALGORITHM 'AES256'; # default
+CONFIGURE COMPRESSION ALGORITHM 'BASIC' AS OF RELEASE 'DEFAULT' OPTIMIZE FOR LOAD TRUE ; # default
+CONFIGURE RMAN OUTPUT TO KEEP FOR 7 DAYS; # default
+CONFIGURE ARCHIVELOG DELETION POLICY TO APPLIED ON ALL STANDBY;
+CONFIGURE RAFTLOG DELETION POLICY TO NONE; # default
+CONFIGURE SNAPSHOT CONTROLFILE NAME TO '/u01/app/oracle/dbs/snapcf_DB1.f'; # default
+
+
+RMAN> list incarnation;
+
+List of Database Incarnations
+DB Key  Inc Key DB Name  DB ID            STATUS  Reset SCN  Reset Time
+------- ------- -------- ---------------- --- ---------- ----------
+1       1       DB1      1843245738       PARENT  1          17-OCT-26
+2       2       DB1      1843245738       CURRENT 2082470    15-NOV-26
+
+
+RMAN> exit
+
+
+Recovery Manager complete.

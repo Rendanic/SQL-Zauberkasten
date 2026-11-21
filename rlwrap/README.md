@@ -2,7 +2,7 @@
 
 `sq.sh` (and `sqzk.sh`) start sqlplus, `rman.sh` rman and `dgmgrl.sh` dgmgrl below [rlwrap](https://github.com/hanslub42/rlwrap),
 for a command history and line editing. This directory holds the rest that belongs to it: a filter for the **tab completion of
-`@script`** in sqlplus, a filter for the **tab completion in dgmgrl** and the choice of the rlwrap binary.
+`@script`** in sqlplus, a filter for the **tab completion in dgmgrl**, one for the **tab completion in rman** and the choice of the rlwrap binary.
 
 ## Tab completion of `@script`
 
@@ -69,14 +69,12 @@ than there are lines, and that are missing in the `_scriptinfo.txt` of their dir
 
 ### Requirements
 
-The completion is switched on by `sq.sh` and `dgmgrl.sh` when everything is there. If something is missing, rlwrap starts as before and says nothing:
+The completion is switched on by `sq.sh`, `dgmgrl.sh` and `rman.sh` when everything is there. If something is missing, rlwrap starts as before and says nothing:
 
 - `python3` (3.6 or newer, only the standard library is used)
 - an rlwrap that comes with its Python filter library `rlwrapfilter.py`. It is looked for next to the rlwrap that is used
   (`<prefix>/share/rlwrap/filters`, usually `/usr/share/rlwrap/filters`), because the library has to fit the version of rlwrap.
   rlwrap 0.47 and 0.48 have it.
-
-`rman.sh` does not use a filter.
 
 ## Tab completion in dgmgrl
 
@@ -110,6 +108,37 @@ DGMGRL> show database verbose <TAB><TAB>                             lists the d
 
 The same variables as for `sq.sh` apply (`ZK_NOCOMPLETE=1`, `ZK_RLWRAP_OPT`, `ZK_FILTER_DEBUG`).
 
+## Tab completion in rman
+
+`sql/rman.sh` starts rman below rlwrap and completes what the RMAN parser accepts at the cursor:
+
+```
+RMAN> sh<TAB>                                  ->  show  shutdown
+RMAN> backup <TAB><TAB>                            lists what may follow backup
+RMAN> backup tablespace <TAB><TAB>                 lists the tablespaces (root, SYSTEM, PDB$SEED:SYSTEM, ORCLPDB:USERS ...)
+RMAN> backup datafile <TAB><TAB>                   lists the file numbers
+RMAN> list backup of pluggable database <TAB>      lists the pluggable databases
+RMAN> list backup tag <TAB>                        lists the tags of the backups
+RMAN> configure device type <TAB>                  disk  sbt  sbt_tape
+```
+
+- **Keywords** are not described anywhere in RMAN, so the filter asks the parser: it starts `rman` (no connection needed) with the text typed so
+  far and a bad word (`backup tablespace );`). The syntax error names the words that would have been accepted (`RMAN-01009 ... expecting one of`).
+  So the completion fits the RMAN that is used. The answers are kept in memory and in a file (`$XDG_CACHE_HOME/zk-rman/`, one per rman binary).
+  The failed statements leave trace files in the ADR of the client, the filter deletes them again.
+- At the start of a line the parser cuts its list off. A list of known commands is checked one by one against the parser instead.
+- **Names** (tablespaces, file numbers, pluggable databases, tags, backup keys) are asked from the open session with `report schema` and
+  `list backup summary` and kept for 30 seconds; a command that changes things (`backup`, `delete`, `configure` ...) makes the filter ask again.
+  This is only done at the `RMAN> ` prompt, never in the middle of a statement (`2> `), and not when you are not connected to a target
+  (then only keywords are offered).
+- A statement over several lines and the inside of a `run { }` block are completed like a single line.
+- **File names** (from rlwrap) behind `format`, `to`, `from`, `like`, `backuppiece`, `spfile` ... where a quoted string is expected.
+  `host`, `sql`, `spool` and `@script` are passed on to rlwrap.
+- **Not completed**: a name where the kind is not known from the word in front of it, dates and numbers, the SQL statements of `sql '...'`, and
+  part of `alter` (the parser does not list all of it).
+
+The same variables as for `sq.sh` apply (`ZK_NOCOMPLETE=1`, `ZK_RLWRAP_OPT`, `ZK_FILTER_DEBUG`).
+
 ## Which rlwrap is used
 
 `zk_find_rlwrap` in `sql/zk_lib.sh` takes the first one it finds:
@@ -128,12 +157,12 @@ The old prebuilt rlwrap 0.32 binaries that used to be in this directory are remo
 |---|---|
 | `ZK_RLWRAP` | full path of the rlwrap binary to use |
 | `ZK_NORLWRAP=1` | no rlwrap at all (no history, no completion) |
-| `ZK_NOCOMPLETE=1` | rlwrap, but without the filter (no completion of `@script`, no Alt-h, no completion in dgmgrl) |
+| `ZK_NOCOMPLETE=1` | rlwrap, but without the filter (no completion of `@script`, no Alt-h, no completion in dgmgrl and rman) |
 | `ZK_RLWRAP_OPT` | options for rlwrap, default `-w 200 -i` (the options of the filter, `-c -z zk_filter.py -e ''`, are added to them) |
 | `ZK_FILTER_DEBUG=<file>` | the filter writes every completion and hotkey call (what it got and what it answered) to this file, to see why something does not work |
 | `INPUTRC` | your own readline file; if set it is used as it is (see Alt-h) |
 
-`sq.sh` also sets `ZK_COMPLETE_SQL=1`, `dgmgrl.sh` sets `ZK_COMPLETE_DG=1`, and the filter setup sets `RLWRAP_FILTERDIR` (our directory, rlwrap looks for the filter there) and
+`sq.sh` also sets `ZK_COMPLETE_SQL=1`, `dgmgrl.sh` sets `ZK_COMPLETE_DG=1`, `rman.sh` sets `ZK_COMPLETE_RMAN=1`, and the filter setup sets `RLWRAP_FILTERDIR` (our directory, rlwrap looks for the filter there) and
 `ZK_FILTERLIB` (the library of the installed rlwrap) for the programs it starts. You do not need to set these.
 
 ## Files
@@ -143,12 +172,15 @@ The old prebuilt rlwrap 0.32 binaries that used to be in this directory are remo
 | `zk_filter.py` | the rlwrap filter of `sq.sh`: completion of `@script` and Alt-h |
 | `zk_dg_filter.py` | the rlwrap filter of `dgmgrl.sh`: asks the open session for names, picks the values for the placeholders |
 | `zk_dg.py` | the grammar of the dgmgrl commands (from its help) and the readers of its answers, no rlwrap needed |
+| `zk_rman_filter.py` | the rlwrap filter of `rman.sh`: asks the open session for names, adds file names where they belong |
+| `zk_rman.py` | asks the RMAN parser what may follow, the readers of `report schema` and `list backup summary`, no rlwrap needed |
 | `zk_scriptdoc.py` | reads the parameters and the description of a script (also used by `tools/check_script_params.py`) |
 | `zk_inputrc` | binds Alt-h to the filter and includes your own readline files |
 | `zk_completion.sh` | sourced by `sql/zk_lib.sh`: finds the filter library and sets up the options |
 | `test_zk_filter.py` | unit tests of the `@script` filter and the parser: `python3 -m unittest rlwrap/test_zk_filter.py` |
 | `test_zk_dg.py` | unit tests of the dgmgrl grammar and filter: `python3 -m unittest rlwrap/test_zk_dg.py` |
-| `testdata/` | the help and some answers of dgmgrl 26ai, recorded for `test_zk_dg.py` |
+| `test_zk_rman.py` | unit tests of the rman completion: `python3 -m unittest rlwrap/test_zk_rman.py` |
+| `testdata/` | the help and some answers of dgmgrl 26ai and of the rman parser, recorded for the unit tests |
 | `test_zk_lib.sh` | tests of the choice of the rlwrap binary and of the filter setup, with stand-ins for rlwrap: `bash rlwrap/test_zk_lib.sh` |
 
 ## Limits
@@ -166,12 +198,15 @@ The old prebuilt rlwrap 0.32 binaries that used to be in this directory are remo
   directory and one behind a script, a completed script is really started, Alt-h shows description and parameters, a script without parameters shows only
   the description, SQL text is not touched, file names behind `prompt`.
 - **rlwrap 0.48** (nix) with `cat` as client: the same completions and Alt-h.
-- `ZK_NOCOMPLETE=1`, and a `PATH` without `python3`: rlwrap runs without the filter. `rman.sh`: no filter.
+- `ZK_NOCOMPLETE=1`, and a `PATH` without `python3`: rlwrap runs without the filter.
 - **dgmgrl 26ai (23.26.4) with rlwrap 0.47** (Oracle Linux 10, the Data Guard configuration of the molecule scenario `dataguard`) through `dgmgrl.sh`:
   commands, `switchover to` (standby only), property names of a database, `=` and the values of `LogXptMode`, a completed line that dgmgrl accepts,
   the session undisturbed by the questions, not logged on (`dgmgrl.sh -silent`), TNS aliases from the `tnsnames.ora` of a read-only home, `ZK_NOCOMPLETE=1`.
 - **rlwrap 0.48** (nix) with a stand-in for dgmgrl that answers with the recorded outputs: the same questions to the session.
-- The unit tests (`test_zk_filter.py`, `test_zk_dg.py`) and `test_zk_lib.sh`; `shellcheck -x` and `shfmt -i 2 -ci` are clean.
+- **rman 26ai (23.26.4) with rlwrap 0.47** (same container) through `rman.sh`: commands, tablespaces (with `PDB:` names), file numbers, pluggable
+  databases, tags, `configure device type`, a completed line that rman executes, a statement over two lines, the inside of a `run { }` block,
+  `rman.sh nocatalog` (not connected: keywords only), `ZK_NOCOMPLETE=1`; no trace files left in the ADR of the client.
+- The unit tests (`test_zk_filter.py`, `test_zk_dg.py`, `test_zk_rman.py`) and `test_zk_lib.sh`; `shellcheck -x` and `shfmt -i 2 -ci` are clean.
 - **Not tested**: rlwrap older than 0.47, Python 3.6 (the code uses nothing newer, but it was run with 3.9 and 3.12), SQLcl, a static rlwrap
-  (there is none in the repository yet, step 3 of the choice is only tested with a stand-in), the dgmgrl of 19c (its grammar is read from its own
+  (there is none in the repository yet, step 3 of the choice is only tested with a stand-in), the rman of 19c, the dgmgrl of 19c (its grammar is read from its own
   help, but that help was not compared with the one of 26ai), configurations with far sync, observers or more than two members.
