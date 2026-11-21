@@ -1,0 +1,445 @@
+
+Adds a member to the broker configuration
+
+Syntax:
+
+  ADD CONFIGURATION [<configuration-name>]
+    CONNECT IDENTIFIER IS <connect-identifier>;
+
+  ADD { DATABASE | FAR_SYNC | MEMBER | RECOVERY_APPLIANCE } <db-unique-name>
+    [AS CONNECT IDENTIFIER IS <connect-identifier>];
+
+  ADD PLUGGABLE DATABASE <pdb-name> AT <target-db-unique-name>
+    SOURCE IS <source-pdb-name> AT <source-db-unique-name>
+    [PDBFileNameConvert IS <filename-convert-string>]
+    [NOCOPY]
+    [<create-pluggable-database-options>];
+
+
+Connects to an Oracle database instance
+
+Syntax:
+
+  CONNECT <username>/<password>[@<connect-identifier>] [AS { SYSDBA | SYSDG }]
+
+  CONNECT <username>[/@<connect-identifier>] [AS { SYSDBA | SYSDG }]
+
+  CONNECT /@<connect-identifier> [AS { SYSDBA | SYSDG }]
+
+  CONNECT / [AS { SYSDBA | SYSDG }]
+
+  CONNECT
+
+
+Converts a database from one type to another
+
+Syntax:
+
+  CONVERT DATABASE <db-unique-name> TO
+     { PHYSICAL STANDBY | SNAPSHOT STANDBY };
+
+
+Creates a broker configuration or far sync instance
+
+Syntax:
+
+  CREATE CONFIGURATION [<configuration-name>] [ [AS]
+    PRIMARY DATABASE IS <db-unique-name>]
+    CONNECT IDENTIFIER IS <connect-identifier>
+    [ INCLUDE CURRENT DESTINATIONS ];
+
+  CREATE FAR_SYNC <db-unique-name>
+    AS CONNECT IDENTIFIER IS <connect-identifier>
+    [SPFILE
+      [PARAMETER_VALUE_CONVERT <string-pair-values>]
+      [SET <parameter-name> <value>]
+      ...
+      [SET <parameter-name> <value>]
+      [RESET <parameter-name>]
+      ...
+      [RESET <parameter-name>]];
+
+
+Disables a configuration, a member, or fast-start failover
+
+Syntax:
+
+  DISABLE CONFIGURATION [<configuration-name> | ALL];
+
+  DISABLE { DATABASE | FAR_SYNC | MEMBER | RECOVERY_APPLIANCE }
+    <db-unique-name>;
+
+  DISABLE FAST_START FAILOVER [ FORCE ];
+
+  DISABLE FAST_START FAILOVER CONDITION <condition>;
+
+
+Edits a configuration or a member
+
+Syntax:
+
+  EDIT ALL MEMBERS RESET PARAMETER
+    <parameter-name> "[ <initialization-parameter-options> ]";
+
+  EDIT ALL MEMBERS RESET PROPERTY <property-name>;
+
+  EDIT ALL MEMBERS SET PARAMETER
+    <parameter-name> = <value> "[ <initialization-parameter-options> ]";
+
+  EDIT ALL MEMBERS SET PROPERTY <property-name> = <value>;
+
+  EDIT CONFIGURATION PREPARE DGPDB;
+
+  EDIT CONFIGURATION RENAME TO <new-configuration-name>;
+
+  EDIT CONFIGURATION SET PROTECTION MODE [AS]
+    { MaxProtection | MaxAvailability | MaxPerformance };
+
+  EDIT CONFIGURATION [<configuration-name>] RESET PROPERTY
+    <property-name>;
+
+  EDIT CONFIGURATION [<configuration-name>] RESET TAG
+    <tag-name>;
+
+  EDIT CONFIGURATION [<configuration-name>] SET PROPERTY
+    <property-name> = <value>;
+
+  EDIT CONFIGURATION [<configuration-name>] SET TAG
+    <tag-name> = <value>;
+
+  EDIT { DATABASE | FAR_SYNC | MEMBER | RECOVERY_APPLIANCE }
+    <db-unique-name> RENAME TO <new db-unique-name>;
+
+  EDIT { DATABASE | FAR_SYNC | MEMBER }
+    <db-unique-name> RESET PARAMETER <parameter-name>
+                                [ <initialization-parameter-options> ];
+
+  EDIT { DATABASE | FAR_SYNC | MEMBER | RECOVERY_APPLIANCE }
+    <db-unique-name> RESET PROPERTY <property-name>;
+
+  EDIT { DATABASE | FAR_SYNC | MEMBER }
+    <db-unique-name> RESET TAG <tag-name>;
+
+  EDIT { DATABASE | FAR_SYNC | MEMBER }
+    <db-unique-name> SET PARAMETER <parameter-name> = <value>
+                                [ <initialization-parameter-options> ];
+
+  EDIT { DATABASE | FAR_SYNC | MEMBER | RECOVERY_APPLIANCE }
+    <db-unique-name> SET PROPERTY <property-name> = <value>;
+
+  EDIT { DATABASE | MEMBER} <db-unique-name> SET STATE = <state>
+    [WITH APPLY INSTANCE = <instance-name>];
+
+  EDIT { DATABASE | FAR_SYNC | MEMBER }
+    <db-unique-name> SET TAG <tag-name> = <value>;
+
+  EDIT INSTANCE <instance-name> [ON { DATABASE | FAR_SYNC } <db-unique-name>]
+    SET AUTO PFILE [ = {<initialization-file-path> | OFF} ];
+
+  EDIT PLUGGABLE DATABASE <pluggable-database-name>
+    AT <target-db-unique-name> SET STATE = <state>;
+
+
+Enables a configuration, a member, or fast-start failover
+
+Syntax:
+
+  ENABLE CONFIGURATION [<configuration-name> | ALL];
+
+  ENABLE { DATABASE | FAR_SYNC | MEMBER | RECOVERY_APPLIANCE }
+    <db-unique-name>;
+
+  ENABLE FAST_START FAILOVER [OBSERVE ONLY];
+
+  ENABLE FAST_START FAILOVER CONDITION <condition>;
+
+
+Exits the program
+
+Syntax:
+
+  EXIT;
+
+
+Export Data Guard Broker configuration to a file.
+
+Syntax:
+
+  EXPORT CONFIGURATION [TO <filename>];
+
+
+Changes a standby database to be the primary database
+
+Syntax:
+
+  FAILOVER TO <db-unique-name> [IMMEDIATE]
+    [OVERRIDE PrimaryDatabaseCandidates]
+
+  FAILOVER TO PLUGGABLE DATABASE <pdb-name>
+    AT <target-db-unique-name> [IMMEDIATE];
+
+
+Displays description and syntax for a command
+
+Syntax:
+
+  HELP [<command>];
+
+
+Host operating system command
+
+Syntax:
+
+  host <operating-system-command>;
+
+
+Import Data Guard Broker configuration from a file.
+
+Syntax:
+
+  IMPORT CONFIGURATION FROM <filename>;
+
+
+Migrate a pluggable database from one configuration to another.
+
+Syntax:
+
+  MIGRATE PLUGGABLE DATABASE [VERIFY] [IMMEDIATE] <pdb-name>
+  TO CONTAINER <destination-db-unique-name>
+    USING <XML-description-file>
+    [ CONNECT AS [<destination-username>]/[<destination-password>]
+        @<destination-connect-identifier> ]
+    [ STANDBY FILES [<asm-instance-username>]/[<asm-instance-password>]
+        @<asm-instance-connect-identifier> ]
+    [ SOURCE STANDBY <source-standby-db-unique-name> ]
+    [ DESTINATION STANDBY <destination-standby-db-unique-name> ]
+    [ TIMEOUT <seconds> ]
+    [ SECRET <secret> ]
+    [ KEYFILE <keys-file> ]
+    [ KEYSTORE IDENTIFIED BY { EXTERNAL STORE | <keystore-password> } ]
+    [ SOURCE KEYSTORE IDENTIFIED BY { EXTERNAL STORE |
+        <source-keystore-password> }) ];
+
+
+Prepare a primary database for a Data Guard environment.
+
+Syntax:
+
+  PREPARE DATABASE FOR DATA GUARD
+    [WITH [DB_UNIQUE_NAME IS <db-unique-name>]
+          [DB_RECOVERY_FILE_DEST IS <directory-location>]
+          [DB_RECOVERY_FILE_DEST_SIZE IS <size>]
+          [BROKER_CONFIG_FILE_1 IS <broker-config-file-1-location>]
+          [BROKER_CONFIG_FILE_2 IS <broker-config-file-2-location>]
+          [RESTART]]
+    [SKIP [STANDBY_LOGS]];
+
+
+
+Exits the program
+
+Syntax:
+
+  QUIT;
+
+
+Changes a database marked for reinstatement into a viable standby
+
+Syntax:
+
+  REINSTATE DATABASE <db-unique-name>;
+
+
+Comment to be ignored by DGMGRL
+
+Syntax:
+
+  REM [<comment>];
+
+
+Removes a configuration or a member
+
+Syntax:
+
+  REMOVE CONFIGURATION [PRESERVE DESTINATIONS];
+
+  REMOVE CONFIGURATION <configuration-name>;
+
+  REMOVE { RECOVERY_APPLIANCE | DATABASE | FAR_SYNC | MEMBER }
+    <db-unique-name> [PRESERVE DESTINATIONS];
+
+  REMOVE PLUGGABLE DATABASE <pluggable-database-name>
+    AT <target-db-unique-name> [REMOVE DATAFILES];
+
+  REMOVE INSTANCE <instance name> [ON { DATABASE | FAR_SYNC } <db-unique-name>];
+
+
+Set a DGMGRLI CLI property to a specified value
+
+Syntax:
+
+  SET TIME { ON | OFF };
+
+  SET ECHO { ON | OFF };
+
+  SET TRACE_LEVEL { SUPPORT | USER | NONE };
+
+  SET FAST_START FAILOVER TARGET TO <db-unique-name> [NOWAIT];
+
+  SET MASTEROBSERVER TO <observer-name>;
+
+  SET MASTEROBSERVERHOSTS [FOR <configuration-group-name>] TO <host-name>;
+
+  SET OBSERVERCONFIGFILE=<observer-configuration-file>;
+
+
+Displays information about a configuration or a member
+
+Syntax:
+
+  SHOW ALL;
+
+  SHOW ALL MEMBERS PARAMETER <parameter-name>;
+
+  SHOW ALL MEMBERS <property-name>;
+
+  SHOW ALL [SOURCE | TARGET] PLUGGABLE DATABASE AT <target CDB>;
+
+  SHOW CONFIGURATION [LAG] [VERBOSE];
+
+  SHOW CONFIGURATION [VERBOSE] [<property-name>];
+
+  SHOW CONFIGURATION WHEN PRIMARY IS <db-unique-name>;
+
+  SHOW CONFIGURATION [VERBOSE] <configuration-name> [<property-name>];
+
+  SHOW CONFIGURATION TAG [<tag-name>];
+
+  SHOW CONNECTION;
+
+  SHOW { DATABASE | FAR_SYNC | MEMBER | RECOVERY_APPLIANCE } [VERBOSE]
+    <db-unique-name> [<property-name>];
+
+  SHOW { DATABASE | FAR_SYNC | MEMBER }
+    <db-unique-name> PARAMETER <parameter-name>;
+
+  SHOW { DATABASE | FAR_SYNC | MEMBER }
+    <db-unique-name> TAG [<tag-name>];
+
+  SHOW FAST_START FAILOVER;
+
+  SHOW INSTANCE <instance-name> [<property-name>]
+    [ON { DATABASE | FAR_SYNC } db-unique-name];
+
+  SHOW OBSERVER;
+
+  SHOW OBSERVERS [FOR <configuration-group-name>];
+
+  SHOW OBSERVERCONFIGFILE;
+
+  SHOW PLUGGABLE DATABASE <pdb-name>
+    AT <target-db-unique-name>;
+
+
+Shuts down a currently running Oracle instance
+
+Syntax:
+
+  SHUTDOWN [NORMAL | IMMEDIATE | ABORT];
+
+
+store input and output of DGMGRL CLI in a file
+
+Syntax:
+
+  SPOOL;
+
+  SPOOL <spool file name> [CREATE | REPLACE | APPEND];
+
+  SPOOL OFF;
+
+
+Executes a SQL statement
+
+Syntax:
+
+  SQL "<SQL-statement>";
+
+
+Starts the fast-start failover observer
+
+Syntax:
+
+  START OBSERVER [FILE=<observer-file>];
+
+  START OBSERVER [<observer-name>]
+  [FILE IS <observer-file>]
+  [LOGFILE IS <observer-log-file>]
+  [TRACE_LEVEL IS { USER | SUPPORT }];
+
+  START OBSERVER [<observer-name>]
+  IN BACKGROUND
+  CONNECT IDENTIFIER IS <connect-identifier>
+  [FILE IS <observer-file>]
+  [LOGFILE IS <observer-log-file>]
+  [TRACE_LEVEL IS { USER | SUPPORT }];
+
+  START OBSERVING [<configuration-group-name>]
+  [TRACE_LEVEL IS { USER | SUPPORT }];
+
+
+Starts an Oracle instance
+
+Syntax:
+
+  STARTUP [RESTRICT] [FORCE] [PFILE=<filename>]
+        [MOUNT | OPEN [READ ONLY|READ WRITE]] [NOMOUNT];
+
+
+Stops the fast-start failover observer
+
+Syntax:
+
+  STOP OBSERVER [<observer-name> | ALL];
+
+  STOP OBSERVING [<configuration-group-name>];
+
+
+Switches roles between a primary and standby database
+
+Syntax:
+
+  SWITCHOVER TO <db-unique-name> [WAIT [<timeout-in-seconds>]];
+
+  SWITCHOVER TO PLUGGABLE DATABASE <pdb-name>
+    AT <target-db-unique-name>;
+
+
+Performs an exhaustive set of validations for a member
+
+Syntax:
+
+  VALIDATE DATABASE [VERBOSE] <db-unique-name>
+    [STRICT
+      { ALL | APPLY_PROPERTY | DATAFILES_OFFLINE | FLASHBACK |
+        FORCE_LOGGING | LOG_FILES_CLEARED | LOG_FILE_CONFIGURATION |
+        PDBS_OFFLINE | PDB_SAVE_STATE | TRANSPORT_PROPERTY }];
+
+  VALIDATE DATABASE [VERBOSE] <db-unique-name | ALL>
+    DATAFILE { <datafile-name> | <datafile-number> | ALL }
+    OUTPUT="output-file-name";
+
+  VALIDATE DATABASE [VERBOSE] <db-unique-name> SPFILE;
+
+  VALIDATE DGConnectIdentifier <connect-identifier>;
+
+  VALIDATE FAST_START FAILOVER;
+
+  VALIDATE PLUGGABLE DATABASE <pdb-name> AT <db-unique-name>;
+
+  VALIDATE FAR_SYNC [VERBOSE] <db-unique-name>
+    [WHEN PRIMARY IS <primary-db-unique-name>];
+
+  VALIDATE NETWORK CONFIGURATION FOR { ALL | <db-unique-name> };
+
+  VALIDATE STATIC CONNECT IDENTIFIER FOR { ALL | <db-unique-name> };

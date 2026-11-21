@@ -24,7 +24,7 @@ The SQL-Zauberkasten is a collection of scripts for Oracle databases: more than 
 | `amon/` | amon, a console monitor for Oracle databases, for 10.2, 11.2 and 19c (Oracle Linux 7/8/9 and Ubuntu 22.04). `amon/amon.sh` starts the 19c binary that matches the operating system and passes all parameters on. `amon/docker` contains a Dockerfile (OL9 based) to run it as a container. |
 | `snapper/` | Scripts to download Tanel Poder's Session Snapper. |
 | `getMOSPatch/` | Git submodule [MarisElsins/getMOSPatch](https://github.com/MarisElsins/getMOSPatch), downloads patches from My Oracle Support. |
-| `rlwrap/` | Everything about rlwrap: the filter for the tab completion of `@script` in `sq.sh` (see `rlwrap/README.md`) and the choice of the rlwrap binary. The installed rlwrap is used (`dnf install rlwrap`); the old prebuilt 0.32 binaries (they crashed on current systems) are gone, they are still in the Git history. |
+| `rlwrap/` | Everything about rlwrap: the filters for the tab completion of `@script` in `sq.sh` and of the commands, databases and properties in `dgmgrl.sh` (see `rlwrap/README.md`) and the choice of the rlwrap binary. The installed rlwrap is used (`dnf install rlwrap`); the old prebuilt 0.32 binaries (they crashed on current systems) are gone, they are still in the Git history. |
 
 Topics in `sql/` include:
 
@@ -54,6 +54,7 @@ The `.sh` scripts in `sql/` make everyday use easier:
 | `sq.sh` | Starts `rlwrap sqlplus / as sysdba` (or `/ as sysasm` when the SID starts with `+`). It uses the `rlwrap` from your `PATH` (or the one in `ZK_RLWRAP`) and falls back to plain sqlplus with a hint when there is none. Set `ZK_NORLWRAP=1` to skip rlwrap. With rlwrap, Tab behind `@`, `@@` and `start` completes the scripts in the directory tree of `SQLPATH` (see `rlwrap/README.md`, `ZK_NOCOMPLETE=1` switches it off). Without a database environment it uses SQLcl instead (see the nix-shell chapter). Any parameters are passed on to sqlplus. |
 | `sqzk.sh` | Wrapper for `sq.sh` that sets `SQLPATH` to the `sql` directory of the Zauberkasten, so all scripts can be called without a path. |
 | `rman.sh` | Same idea as `sq.sh`, for RMAN. |
+| `dgmgrl.sh` | Same idea, for the Data Guard broker: starts `dgmgrl /` (or `dgmgrl` with your parameters) below rlwrap. Tab completes the dgmgrl commands, the databases, instances and properties of the configuration and TNS aliases (see `rlwrap/README.md`, `ZK_NOCOMPLETE=1` switches it off). |
 | `rlwrap.sh` | Starts the rlwrap that the scripts would use. |
 | `zk_lib.sh` | Common functions of the scripts above (sourced, not started directly). |
 | `amon.sh` | Starts amon in the right version for your platform. |
@@ -67,7 +68,7 @@ export ORACLE_HOME=... ORACLE_SID=...
 
 ## Using the Zauberkasten on hosts without Oracle (nix-shell)
 
-`sq.sh`, `sqzk.sh` and `rman.sh` normally need a local Oracle installation (`ORACLE_HOME`). On a workstation or jump host without Oracle, the `shell.nix` in the repository root provides SQLcl, so `sq.sh` and `sqzk.sh` can run the scripts against a remote database.
+`sq.sh`, `sqzk.sh`, `rman.sh` and `dgmgrl.sh` normally need a local Oracle installation (`ORACLE_HOME`). On a workstation or jump host without Oracle, the `shell.nix` in the repository root provides SQLcl, so `sq.sh` and `sqzk.sh` can run the scripts against a remote database.
 
 ### What the shell provides
 
@@ -101,7 +102,7 @@ SQLcl is taken from `SQLCL_BIN` (set by the nix-shell) or from `sql` in the `PAT
 Notes:
 
 - Without parameters SQLcl cannot use operating system authentication (`/ as sysdba`), so it starts unconnected. That login only works on the database host itself. Connect with a user that has the required privileges instead.
-- `rman.sh` needs a local Oracle installation and has no SQLcl fallback.
+- `rman.sh` and `dgmgrl.sh` need a local Oracle installation and have no SQLcl fallback.
 - The first start downloads SQLcl and needs network access.
 
 ### Keeping SQLcl up to date (Renovate)

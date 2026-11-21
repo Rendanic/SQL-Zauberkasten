@@ -1,0 +1,36 @@
+Connected to "DB1_SITE1"
+
+Configuration - DG1
+
+  Protection Mode: MaxPerformance
+  Members:
+  DB1_SITE1 - Primary database
+    DB1_SITE2 - Physical standby database
+
+  Properties:
+    BystandersFollowRoleChange      = 'ALL'
+    CommunicationTimeout            = '180'
+    ConfigurationSimpleName         = 'DG1'
+    ConfigurationWideServiceName    = 'DB1_CFG'
+    DrainTimeout                    = '0'
+    ExternalDestination1            = ''
+    ExternalDestination2            = ''
+    FastStartFailoverAutoReinstate  = 'TRUE'
+    FastStartFailoverLagGraceTime   = '0'
+    FastStartFailoverLagLimit       = '30'
+    FastStartFailoverLagType        = 'APPLY'
+    FastStartFailoverPmyShutdown    = 'TRUE'
+    FastStartFailoverThreshold      = '30'
+    ObserverOverride                = 'FALSE'
+    ObserverPingInterval            = '0'
+    ObserverPingRetry               = '0'
+    ObserverReconnect               = '0'
+    OperationTimeout                = '30'
+    PrimaryDatabaseCandidates       = ''
+    PrimaryLostWriteAction          = 'CONTINUE'
+    TraceLevel                      = 'USER'
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+SUCCESS   (status updated 25 second ago)

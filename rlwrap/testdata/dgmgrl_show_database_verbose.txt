@@ -1,0 +1,49 @@
+Connected to "DB1_SITE1"
+
+Database - DB1_SITE1
+  Role:                PRIMARY
+  Intended State:      TRANSPORT-ON
+  Redo Rate:           104 Byte/s  in 17 seconds (computed 10 seconds ago)
+  Instance(s):
+    DB1
+
+  Properties:
+    AdditionalLadAttributes         = ''
+    AlternateLocation               = ''
+    ApplyInstanceTimeout            = '0'
+    ApplyInstances                  = '0'
+    ApplyLagThreshold               = '30'
+    ApplyParallel                   = 'AUTO'
+    ArchiveLocation                 = ''
+    Binding                         = 'OPTIONAL'
+    DGConnectIdentifier             = 'DB1_SITE1'
+    DelayMins                       = '0'
+    FastStartFailoverTarget         = ''
+    InconsistentLogXptProps         = '(monitor)'
+    LogShipping                     = 'ON'
+    LogXptMode                      = 'ASYNC'
+    LogXptStatus                    = '(monitor)'
+    MaxFailure                      = '0'
+    NetTimeout                      = '30'
+    ObserverConnectIdentifier       = ''
+    PreferredApplyInstance          = ''
+    PreferredObserverHosts          = ''
+    RecvQEntries                    = '(monitor)'
+    RedoCompression                 = 'DISABLE'
+    RedoRoutes                      = ''
+    ReopenSecs                      = '30'
+    SendQEntries                    = '(monitor)'
+    SidName                         = '(monitor)'
+    StandbyAlternateLocation        = ''
+    StandbyArchiveLocation          = ''
+    StaticConnectIdentifier         = '(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=172.20.0.2)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=DB1_SITE1_DGMGRL)(INSTANCE_NAME=DB1)(SERVER=DEDICATED)))'
+    TopWaitEvents                   = '(monitor)'
+    TransportDisconnectedThreshold  = '30'
+    TransportLagThreshold           = '30'
+    UserManagedParams               = ''
+
+  Log file locations:
+    '/u01/app/oracle/diag/rdbms/db1_site1/DB1/trace'
+
+Database Status:
+SUCCESS
