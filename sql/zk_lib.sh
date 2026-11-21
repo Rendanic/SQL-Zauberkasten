@@ -8,8 +8,8 @@
 #   ZK_RLWRAP     full path of the rlwrap binary to use (overrides detection)
 #   ZK_NORLWRAP   set to 1 to run without rlwrap (no readline history)
 #   ZK_RLWRAP_OPT options for rlwrap (default: -w 200 -i)
-#   ZK_NOCOMPLETE set to 1 to switch off the tab completion of @script in sq.sh
-#                 (see ../rlwrap/README.md)
+#   ZK_NOCOMPLETE set to 1 to switch off the tab completion of sq.sh (@script) and
+#                 dgmgrl.sh (see ../rlwrap/README.md)
 #   ZK_CLIENT     sqlplus | sqlcl: force the client of sq.sh (default: sqlplus
 #                 from ORACLE_HOME, else SQLcl)
 #   SQLCL_BIN     path of SQLcl (set by the nix-shell), else 'sql' from PATH

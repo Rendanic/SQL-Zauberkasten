@@ -1,0 +1,13 @@
+Connected to "DB1_SITE1"
+
+Configuration - DG1
+
+  Protection Mode: MaxPerformance
+  Members:
+  DB1_SITE1 - Primary database
+    DB1_SITE2 - Physical standby database
+
+Fast-Start Failover:  Disabled
+
+Configuration Status:
+SUCCESS   (status updated 24 seconds ago)
