@@ -3,7 +3,7 @@
 let
   # Version is updated by Renovate (see renovate.json).
   # No hash on purpose: fetchTarball is not pinned and changes with every release.
-  sqlclVersion = "26.3.1.301.1413";
+  sqlclVersion = "26.3.2.330.1443";
   myZip = builtins.fetchTarball {
     url = "https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-${sqlclVersion}.zip";
   };
